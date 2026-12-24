@@ -1,0 +1,41 @@
+name: daily
+on:
+  schedule:
+    - cron: "30 3 * * *"   # هر روز ساعت ۷ صبح تهران
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: draft
+        if: ${{ vars.AI_URL != '' }}
+        env:
+          AI_URL: ${{ vars.AI_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_KEY: ${{ secrets.AI_KEY }}
+          AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
+        run: python write.py
+      - name: save drafts
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          mkdir -p content && git add content
+          git diff --cached --quiet || (git commit -m "draft" && git push)
+      - run: python build.py
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          FORM_URL: ${{ vars.FORM_URL }}
+          CONTACT: ${{ vars.CONTACT }}
+          MAPS_KEY: ${{ vars.MAPS_KEY }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
