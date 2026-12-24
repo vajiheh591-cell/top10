@@ -64,7 +64,7 @@ def layout(title, desc, path, body, ld=None):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap">
 <style>{CSS}</style>{ld_tag}</head><body><div class="wrap" dir="rtl">
-<nav><a href="index.html">تاپ ۱۰ تهران</a> · <a href="about.html">روش انتخاب</a> · <a href="register.html">ثبت کسب‌وکار</a></nav>
+<nav><a href="index.html">تاپ ۱۰ تهران</a><a href="about.html">روش انتخاب</a><a href="register.html">ثبت کسب‌وکار</a></nav>
 {banner}{body}
 <footer>رتبه‌بندی بر پایه معیارهای اعلام‌شده است. موارد تبلیغاتی با برچسب «آگهی» مشخص می‌شوند. برای اصلاح یا حذف اطلاعات با ما تماس بگیرید.</footer>
 </div></body></html>"""
